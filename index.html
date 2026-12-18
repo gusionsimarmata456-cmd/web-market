@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Market Alfata</title>
-<meta name="description" content="Market Alfata — belanja harian, harga bersahabat. Cek harga, isi keranjang, lalu checkout." />
+<meta name="description" content="Market Alfata — belanja harian, harga bersahabat. Lihat harga pasar Indonesia, cek harga produk, isi keranjang, lalu checkout." />
 <meta property="og:title" content="Market Alfata" />
 <meta property="og:description" content="Belanja harian, harga bersahabat. Cek harga, isi keranjang, lalu checkout." />
 <meta property="og:type" content="website" />
@@ -201,6 +201,87 @@
   .recent-list .rc{display:block;font-size:12px;color:var(--muted);letter-spacing:.14em;margin-top:2px}
   .recent-list .rp{font-weight:800;color:var(--red-dark);white-space:nowrap}
 
+  /* ---------- harga pasar ---------- */
+  .pasar-banner{margin-top:14px;width:100%;text-align:left;border:1.5px solid var(--line);
+    background:var(--surface);border-radius:var(--radius);padding:14px 16px;display:flex;
+    align-items:center;gap:14px;min-height:64px}
+  .pasar-banner .pb-ic{flex:none;width:44px;height:44px;border-radius:13px;background:#e6f6ee;
+    color:var(--green);display:grid;place-items:center}
+  @media (prefers-color-scheme:dark){.pasar-banner .pb-ic{background:#123626}}
+  .pasar-banner b{display:block;font-size:15px}
+  .pasar-banner small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:2px}
+  .pasar-banner .pb-go{margin-left:auto;flex:none;font-weight:800;color:var(--blue);font-size:14px;white-space:nowrap}
+  .pasar-head{margin-top:20px;border-radius:22px;overflow:hidden;color:#fff;position:relative;
+    background:linear-gradient(115deg,#065f46 0%,#0d9b4e 60%,#35b567 100%)}
+  .pasar-head-in{padding:24px;position:relative;z-index:2}
+  .pasar-head .kicker{display:inline-block;background:var(--yellow);color:#3a2c00;font-weight:800;
+    font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+  .pasar-head h2{margin:12px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:800;line-height:1.15}
+  .pasar-head p{margin:0;font-size:14.5px;line-height:1.6;color:#d9f5e3;max-width:62ch}
+  .pasar-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;max-width:560px}
+  .pasar-stats div{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);
+    border-radius:14px;padding:11px 13px}
+  .pasar-stats b{display:block;font-size:21px;line-height:1.1}
+  .pasar-stats span{font-size:12.5px;color:#d9f5e3;font-weight:600}
+  .pasar-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 4px}
+  .pasar-search{flex:1;min-width:210px;display:flex;align-items:center;gap:8px;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px}
+  .pasar-search svg{flex:none;color:var(--muted)}
+  .pasar-search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15px;min-height:44px}
+  .pasar-grid{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+  @media (min-width:700px){.pasar-grid{grid-template-columns:1fr 1fr}}
+  @media (min-width:1020px){.pasar-grid{grid-template-columns:repeat(3,1fr)}}
+  .pasar-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:15px 16px;display:flex;flex-direction:column;gap:4px}
+  .pasar-card .pc-top{display:flex;align-items:center;gap:11px}
+  .pasar-card .pc-ic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center}
+  .pasar-card .pc-name{font-weight:800;font-size:15px;line-height:1.3}
+  .pasar-card .pc-group{font-size:12.5px;color:var(--muted)}
+  .pasar-card .pc-price{font-size:23px;font-weight:800;letter-spacing:-.01em;margin-top:6px}
+  .pasar-card .pc-price small{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .pc-trend{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;
+    padding:4px 10px;border-radius:999px;width:fit-content}
+  .pc-trend.up{background:#fdecea;color:#c81e0c}
+  .pc-trend.down{background:#e3f6ea;color:#0a7a3e}
+  .pc-trend.flat{background:var(--surface-2);color:var(--muted)}
+  @media (prefers-color-scheme:dark){
+    .pc-trend.up{background:#3d1712;color:#ff8a76}
+    .pc-trend.down{background:#123626;color:#5fd598}
+  }
+  .pc-calc{margin-top:auto;padding-top:11px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pc-calc .pc-sub{font-size:13px;color:var(--muted);font-weight:600}
+  .pc-calc .pc-sub b{color:var(--ink);font-size:14.5px}
+  .pc-add{border:1.5px solid var(--green);background:none;color:var(--green);font-weight:800;
+    border-radius:11px;padding:9px 14px;min-height:42px;font-size:13.5px}
+  .pc-step{display:flex;align-items:center;border:1.5px solid var(--green);border-radius:11px;overflow:hidden}
+  .pc-step button{width:40px;height:42px;border:0;background:#e6f6ee;color:#0a7a3e;font-size:19px;font-weight:800}
+  @media (prefers-color-scheme:dark){.pc-step button{background:#123626;color:#5fd598}}
+  .pc-step .q{min-width:64px;text-align:center;font-weight:800;font-size:13.5px}
+  .pasar-sum{margin-top:18px;background:var(--surface);border:1.5px solid var(--green);
+    border-radius:var(--radius);padding:17px 18px}
+  .pasar-sum h3{margin:0 0 4px;font-size:16.5px}
+  .pasar-sum .ps-note{color:var(--muted);font-size:13px;margin:0 0 10px;line-height:1.55}
+  .pasar-sum .ps-total{display:flex;justify-content:space-between;gap:14px;border-top:1.5px dashed var(--line);
+    margin-top:9px;padding-top:12px;font-size:17px;font-weight:800}
+  .pasar-sum .ps-total b{color:var(--red-dark)}
+  .ps-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .compare{margin-top:22px}
+  .compare h3{margin:0 0 4px;font-size:17px}
+  .compare>p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .compare-grid{display:grid;grid-template-columns:1fr;gap:11px}
+  @media (min-width:700px){.compare-grid{grid-template-columns:repeat(3,1fr)}}
+  .compare-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px}
+  .compare-card .cc-name{font-weight:800;font-size:14.5px;margin-bottom:9px}
+  .compare-card .cc-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0;color:var(--muted)}
+  .compare-card .cc-row b{color:var(--ink)}
+  .compare-card .cc-save{margin-top:9px;display:inline-block;background:#e3f6ea;color:#0a7a3e;
+    font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px}
+  @media (prefers-color-scheme:dark){.compare-card .cc-save{background:#123626;color:#5fd598}}
+  .pasar-source{margin-top:20px;background:var(--surface-2);border-radius:var(--radius);
+    padding:15px 17px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+  .pasar-source b{color:var(--ink)}
+  .pasar-source a{color:var(--blue);font-weight:700}
+
   /* ---------- drawer & modals ---------- */
   .overlay{position:fixed;inset:0;background:rgba(8,22,42,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .22s}
   .overlay.open{opacity:1;pointer-events:auto}
@@ -297,11 +378,11 @@
 
   /* ---------- bottom nav ---------- */
   .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);
-    border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
   @media (min-width:761px){.bottom-nav{display:none}}
   .bottom-nav button{border:0;background:none;padding:9px 4px 7px;display:flex;flex-direction:column;
-    align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--muted);position:relative;min-height:58px}
+    align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted);position:relative;min-height:58px;white-space:nowrap}
   .bottom-nav button.on{color:var(--blue)}
   .bottom-nav .nb-badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;
     border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
@@ -328,6 +409,7 @@
     <div class="brand">Market <span>Alfata</span></div>
     <nav class="head-tabs" aria-label="Menu utama">
       <button type="button" id="tabShop" class="on">Belanja</button>
+      <button type="button" id="tabPasar">Harga Pasar</button>
       <button type="button" id="tabChecker">Cek Harga</button>
     </nav>
     <div class="searchbox">
@@ -377,6 +459,17 @@
       </div>
       <div class="hero-strip" aria-hidden="true"></div>
     </div>
+
+    <button type="button" class="pasar-banner" id="pasarBanner">
+      <span class="pb-ic">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6M4 19h16"/><path d="m7 15 4-5 3.5 3L19 7"/><path d="M15.5 7H19v3.5"/></svg>
+      </span>
+      <span>
+        <b>Harga Pasar Indonesia hari ini</b>
+        <small>Cabai rawit merah Rp108.700/kg · Telur ayam Rp30.500/kg · Beras medium Rp16.600/kg — rata-rata nasional, Jumat 18 Des 2026</small>
+      </span>
+      <span class="pb-go">Lihat →</span>
+    </button>
 
     <div class="cats" id="cats" role="group" aria-label="Kategori produk"></div>
 
@@ -438,6 +531,47 @@
         <h3>Terakhir dicek</h3>
         <div class="recent-list" id="recentList"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ HARGA PASAR ============ -->
+  <section id="viewPasar" hidden>
+    <div class="pasar-head">
+      <div class="pasar-head-in">
+        <span class="kicker">Pasar Tradisional · Rata-rata Nasional</span>
+        <h2>Harga Pasar Indonesia</h2>
+        <p>Harga bahan pokok di tingkat pedagang eceran, Jumat 18 Desember 2026 pukul 06.45 WIB.
+           Panah menunjukkan perubahan dibanding Kamis 17 Desember 2026. Harga di tiap pasar dan daerah bisa berbeda.</p>
+        <div class="pasar-stats" id="pasarStats"></div>
+      </div>
+      <div class="hero-strip" aria-hidden="true"></div>
+    </div>
+
+    <div class="pasar-tools">
+      <div class="pasar-search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="pasarSearch" type="search" placeholder="Cari komoditas, mis. cabai, beras, telur…" aria-label="Cari komoditas pasar" autocomplete="off">
+      </div>
+    </div>
+    <div class="cats" id="pasarCats" role="group" aria-label="Kelompok komoditas" style="margin-top:10px"></div>
+
+    <div class="pasar-grid" id="pasarGrid"></div>
+
+    <div class="pasar-sum" id="pasarSum" hidden></div>
+
+    <div class="compare">
+      <h3>Banding harga di Market Alfata</h3>
+      <p>Harga toko dihitung per kg/liter biar sebanding dengan harga pasar rata-rata nasional di atas.</p>
+      <div class="compare-grid" id="pasarCompare"></div>
+    </div>
+
+    <div class="pasar-source">
+      <b>Sumber data:</b> PIHPS Nasional (Pusat Informasi Harga Pangan Strategis) yang dikelola Bank Indonesia,
+      rata-rata harga pedagang eceran secara nasional. Data Jumat 18 Desember 2026 pukul 06.45 WIB
+      (<a href="https://news.madanni.com/articles/pihps-catat-cabai-rawit-merah-rp108700-per-kg-telur-ayam-rp30500/" target="_blank" rel="noopener">laporan PIHPS 18 Des</a>),
+      perubahan dihitung terhadap Kamis 17 Desember 2026 pukul 06.30 WIB
+      (<a href="https://rendivautama.com/berita/cabai-rawit-merah-makin-pedas-rp107-550-per-kg-cek-harga-sembako-lainnya-lpp-rri" target="_blank" rel="noopener">laporan PIHPS 17 Des via RRI</a>).
+      Angka ini potret per tanggal tersebut, bukan harga langsung — harga pasar di daerahmu bisa lebih murah atau lebih mahal.
     </div>
   </section>
 
@@ -570,6 +704,10 @@
   <button type="button" id="navShop" class="on">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 6l1.5-3h15L21 6c0 1.7-1.3 3-3 3-1.2 0-2.2-.7-2.7-1.7C14.8 8.3 13.5 9 12 9s-2.8-.7-3.3-1.7C8.2 8.3 7.2 9 6 9 4.3 9 3 7.7 3 6Z"/></svg>
     Belanja
+  </button>
+  <button type="button" id="navPasar">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6M4 19h16"/><path d="m7 15 4-5 3.5 3L19 7"/><path d="M15.5 7H19v3.5"/></svg>
+    Harga Pasar
   </button>
   <button type="button" id="navChecker">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>
@@ -1118,24 +1256,193 @@ function startCamera(){
     });
 }
 
+/* ================= harga pasar indo ================= */
+/* Rata-rata nasional pedagang eceran, PIHPS Bank Indonesia.
+   [nama, kelompok, satuan, harga 18 Des 2026, harga 17 Des 2026, ikon, latar, aksen] */
+var PASAR_RAW = [
+  ["Beras Kualitas Super I","Beras","kg",18150,18100,"sack","#eaf3e2","#3d8b37"],
+  ["Beras Kualitas Super II","Beras","kg",17650,17600,"sack","#eaf3e2","#3d8b37"],
+  ["Beras Kualitas Medium I","Beras","kg",16800,16800,"sack","#eef6e6","#5a9a3a"],
+  ["Beras Kualitas Medium II","Beras","kg",16600,16600,"sack","#eef6e6","#5a9a3a"],
+  ["Beras Kualitas Bawah I","Beras","kg",15000,15050,"sack","#f4f6e8","#7a9a3a"],
+  ["Beras Kualitas Bawah II","Beras","kg",14900,14950,"sack","#f4f6e8","#7a9a3a"],
+  ["Cabai Rawit Merah","Cabai & Bawang","kg",108700,107550,"chili","#ffe9e4","#e42313"],
+  ["Cabai Merah Keriting","Cabai & Bawang","kg",91950,91000,"chili","#ffe9e4","#d13a2a"],
+  ["Cabai Rawit Hijau","Cabai & Bawang","kg",75700,75400,"chili","#e6f6ee","#0d9b4e"],
+  ["Cabai Merah Besar","Cabai & Bawang","kg",75000,73850,"chili","#fdeef0","#c2182e"],
+  ["Bawang Merah","Cabai & Bawang","kg",41600,41200,"onion","#fdf0f3","#b03a5b"],
+  ["Bawang Putih","Cabai & Bawang","kg",38350,38100,"onion","#f7f3ea","#a08c5a"],
+  ["Daging Sapi Kualitas I","Protein","kg",153650,153350,"meat","#fdeef0","#a61c3c"],
+  ["Daging Sapi Kualitas II","Protein","kg",145100,144400,"meat","#fdeef0","#c2182e"],
+  ["Daging Ayam Ras Segar","Protein","kg",40750,40450,"egg","#fff1e0","#d97c1e"],
+  ["Telur Ayam Ras","Protein","kg",30500,30300,"egg","#fff4d6","#e8a100"],
+  ["Minyak Goreng Kemasan Bermerek I","Gula & Minyak","liter",24250,24300,"oil","#fff4d6","#e8a100"],
+  ["Minyak Goreng Kemasan Bermerek II","Gula & Minyak","liter",23600,23550,"oil","#fff4d6","#d99400"],
+  ["Gula Pasir Premium","Gula & Minyak","kg",20800,20750,"sugar","#fdf0f3","#e2547a"],
+  ["Minyak Goreng Curah","Gula & Minyak","liter",20100,20200,"oil","#fff8d6","#b8860b"],
+  ["Gula Pasir Lokal","Gula & Minyak","kg",19800,19800,"sugar","#fdf0f3","#c94f78"]
+];
+var PASAR = PASAR_RAW.map(function(r,i){
+  return { id:i, name:r[0], group:r[1], unit:r[2], price:r[3], prev:r[4],
+           icon:r[5], bg:r[6], accent:r[7] };
+});
+var PASAR_GROUPS = ["Semua","Beras","Cabai & Bawang","Protein","Gula & Minyak"];
+var pasarGroup = "Semua";
+var pasarCalc = {};   /* id -> jumlah kg/liter (kelipatan 0,5) */
+
+function pasarIcon(kind, accent){
+  var paths = {
+    sack:'<path d="M7 5h10l1 3c2 4 2.4 8 1.4 11a2.5 2.5 0 0 1-2.4 1.8H7A2.5 2.5 0 0 1 4.6 19C3.6 16 4 12 6 8z"/><path d="M7 8h10"/>',
+    chili:'<path d="M15.5 4.5c.8-1.4 2.3-2 4-1.8-.3 1.7-1.3 3-3 3.7"/><path d="M16.6 6.2c2.4 2.2 3 5.6 1.6 9C16.6 19 12.8 21.4 8 21.6c-.9 0-1.3-1.1-.6-1.7 4.4-3.6 7.2-8.2 8.2-13.2.1-.7.6-1 1-.5z"/>',
+    onion:'<path d="M12 3.5c.6 2 .4 3.4-.6 4.8"/><path d="M12 8.3c3.6 1.6 5.8 4.6 5.8 7.7a5.8 5.8 0 1 1-11.6 0c0-3.1 2.2-6.1 5.8-7.7z"/><path d="M12 8.3v13.5M8.8 10.2c-1.2 1.8-1.6 4.6-1 8M15.2 10.2c1.2 1.8 1.6 4.6 1 8"/>',
+    meat:'<path d="M14.5 4.5a5.5 5.5 0 0 1 5 8.6L11 21.6a2.4 2.4 0 1 1-3.4-3.4l8.5-8.5A5.5 5.5 0 0 1 14.5 4.5z"/><circle cx="15.5" cy="8.5" r="1.8"/>',
+    egg:'<path d="M12 3.5c3.4 3.8 5.5 7.4 5.5 10.6a5.5 5.5 0 1 1-11 0C6.5 10.9 8.6 7.3 12 3.5z"/><circle cx="12" cy="14.5" r="2.6"/>',
+    oil:'<path d="M10 3.5h4v3h-4zM10.6 6.5h2.8l2 3.6V19a2 2 0 0 1-2 2h-2.8a2 2 0 0 1-2-2v-8.9z"/><path d="M12 12.2c1.1 1.3 1.7 2.3 1.7 3.3a1.7 1.7 0 1 1-3.4 0c0-1 .6-2 1.7-3.3z"/>',
+    sugar:'<path d="M12 3.8 20 8v8l-8 4.2L4 16V8z"/><path d="M4 8l8 4.2L20 8M12 12.2v8"/>'
+  };
+  return '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="'+accent+
+    '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+    (paths[kind]||paths.sack)+'</svg>';
+}
+function trendHTML(p){
+  var diff = p.price - p.prev;
+  if(diff===0) return '<span class="pc-trend flat">— Tetap dari kemarin</span>';
+  var pct = Math.abs(diff/p.prev*100).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(diff>0) return '<span class="pc-trend up">▲ Naik '+rp(diff)+' ('+pct+'%)</span>';
+  return '<span class="pc-trend down">▼ Turun '+rp(-diff)+' ('+pct+'%)</span>';
+}
+function qtyLabel(q, unit){
+  return q.toLocaleString("id-ID",{maximumFractionDigits:1})+" "+unit;
+}
+function renderPasarStats(){
+  var up=0, down=0, flat=0;
+  PASAR.forEach(function(p){
+    if(p.price>p.prev) up++; else if(p.price<p.prev) down++; else flat++;
+  });
+  $("#pasarStats").innerHTML =
+    '<div><b>'+up+' naik</b><span>dari '+PASAR.length+' komoditas</span></div>'+
+    '<div><b>'+down+' turun</b><span>dibanding kemarin</span></div>'+
+    '<div><b>'+flat+' tetap</b><span>harga tidak berubah</span></div>';
+}
+function renderPasarCats(){
+  $("#pasarCats").innerHTML = PASAR_GROUPS.map(function(g){
+    return '<button type="button" data-pgroup="'+g+'" class="'+(g===pasarGroup?"on":"")+'">'+g+'</button>';
+  }).join("");
+}
+function renderPasar(){
+  var q = $("#pasarSearch").value.trim().toLowerCase();
+  var list = PASAR.filter(function(p){
+    return (pasarGroup==="Semua" || p.group===pasarGroup) &&
+           (!q || p.name.toLowerCase().indexOf(q)>-1 || p.group.toLowerCase().indexOf(q)>-1);
+  });
+  $("#pasarGrid").innerHTML = list.length ? list.map(function(p){
+    var qty = pasarCalc[p.id]||0;
+    var calc = qty===0
+      ? '<span class="pc-sub">Estimasi belanja</span>'+
+        '<button type="button" class="pc-add" data-padd="'+p.id+'">+ Hitung</button>'
+      : '<span class="pc-sub">= <b>'+rp(Math.round(p.price*qty))+'</b></span>'+
+        '<span class="pc-step"><button type="button" data-pdec="'+p.id+'" aria-label="Kurangi '+esc(p.name)+'">−</button>'+
+        '<span class="q">'+qtyLabel(qty,p.unit)+'</span>'+
+        '<button type="button" data-pinc="'+p.id+'" aria-label="Tambah '+esc(p.name)+'">+</button></span>';
+    return '<article class="pasar-card">'+
+      '<div class="pc-top"><span class="pc-ic" style="background:'+p.bg+'">'+pasarIcon(p.icon,p.accent)+'</span>'+
+      '<span><span class="pc-name">'+esc(p.name)+'</span><br><span class="pc-group">'+p.group+'</span></span></div>'+
+      '<div class="pc-price">'+rp(p.price)+' <small>/ '+p.unit+'</small></div>'+
+      trendHTML(p)+
+      '<div class="pc-calc">'+calc+'</div>'+
+    '</article>';
+  }).join("") :
+    '<div class="empty"><b>Komoditas tidak ditemukan</b>Coba kata kunci lain, mis. “cabai” atau “beras”.</div>';
+  renderPasarSum();
+}
+function pasarCalcItems(){
+  return Object.keys(pasarCalc).map(function(id){
+    var p = PASAR[+id];
+    return { p:p, qty:pasarCalc[id], sub:Math.round(p.price*pasarCalc[id]) };
+  }).sort(function(a,b){ return a.p.id-b.p.id; });
+}
+function renderPasarSum(){
+  var items = pasarCalcItems();
+  var box = $("#pasarSum");
+  box.hidden = items.length===0;
+  if(!items.length){ box.innerHTML=""; return; }
+  var total = items.reduce(function(s,it){ return s+it.sub; },0);
+  box.innerHTML =
+    '<h3>Estimasi belanja pasar</h3>'+
+    '<p class="ps-note">Dihitung dari harga rata-rata nasional 18 Desember 2026. Ketuk + / − di kartu komoditas buat ubah jumlahnya (per 0,5 kg/liter).</p>'+
+    items.map(function(it){
+      return '<div class="sum-row"><span>'+esc(it.p.name)+' · '+qtyLabel(it.qty,it.p.unit)+'</span><b>'+rp(it.sub)+'</b></div>';
+    }).join("")+
+    '<div class="ps-total"><span>Total estimasi</span><b>'+rp(total)+'</b></div>'+
+    '<div class="ps-actions">'+
+      '<button type="button" class="btn btn-blue" id="copyPasar">Salin Daftar</button>'+
+      '<button type="button" class="btn btn-ghost" id="resetPasar">Kosongkan</button>'+
+    '</div>';
+  $("#copyPasar").addEventListener("click", function(){
+    var lines = ["ESTIMASI BELANJA PASAR — rata-rata nasional 18 Des 2026 (PIHPS Bank Indonesia)"];
+    items.forEach(function(it){
+      lines.push(it.p.name+" "+qtyLabel(it.qty,it.p.unit)+" x "+rp(it.p.price)+" = "+rp(it.sub));
+    });
+    lines.push("TOTAL: "+rp(total));
+    var text = lines.join("\n");
+    function done(){ toast("Daftar estimasi tersalin"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+    }else{ fallbackCopy(text); done(); }
+  });
+  $("#resetPasar").addEventListener("click", function(){
+    pasarCalc = {}; renderPasar(); toast("Estimasi dikosongkan");
+  });
+}
+function setPasarQty(id, qty){
+  qty = Math.round(qty*2)/2;
+  if(qty<=0) delete pasarCalc[id]; else pasarCalc[id]=Math.min(qty,100);
+  renderPasar();
+}
+function renderPasarCompare(){
+  /* [id produk toko, isi per kemasan, nama acuan pasar, harga pasar per satuan, satuan] */
+  var rows = [
+    [1, 5, "Beras medium II", 16600, "kg"],
+    [2, 2, "Minyak kemasan bermerek II", 23600, "liter"],
+    [3, 1, "Gula pasir lokal", 19800, "kg"]
+  ];
+  $("#pasarCompare").innerHTML = rows.map(function(r){
+    var p = byId(r[0]);
+    var perUnit = Math.round(p.price/r[1]);
+    var save = Math.round((1-perUnit/r[3])*100);
+    return '<div class="compare-card">'+
+      '<div class="cc-name">'+esc(p.name)+' <span style="color:var(--muted);font-weight:600">('+esc(p.unit)+')</span></div>'+
+      '<div class="cc-row"><span>Di Market Alfata</span><b>'+rp(perUnit)+'/'+r[4]+'</b></div>'+
+      '<div class="cc-row"><span>Pasar: '+r[2].toLowerCase()+'</span><b>'+rp(r[3])+'/'+r[4]+'</b></div>'+
+      (save>0 ? '<span class="cc-save">Lebih hemat ±'+save+'% dari harga pasar</span>' : '')+
+    '</div>';
+  }).join("");
+}
+
 /* ================= view switching ================= */
 function showView(which){
-  var shop = which==="shop";
-  $("#viewShop").hidden = !shop;
-  $("#viewChecker").hidden = shop;
-  $("#tabShop").classList.toggle("on", shop);
-  $("#tabChecker").classList.toggle("on", !shop);
-  $("#navShop").classList.toggle("on", shop);
-  $("#navChecker").classList.toggle("on", !shop);
-  if(shop) stopCamera();
+  $("#viewShop").hidden = which!=="shop";
+  $("#viewPasar").hidden = which!=="pasar";
+  $("#viewChecker").hidden = which!=="checker";
+  $("#tabShop").classList.toggle("on", which==="shop");
+  $("#tabPasar").classList.toggle("on", which==="pasar");
+  $("#tabChecker").classList.toggle("on", which==="checker");
+  $("#navShop").classList.toggle("on", which==="shop");
+  $("#navPasar").classList.toggle("on", which==="pasar");
+  $("#navChecker").classList.toggle("on", which==="checker");
+  if(which!=="checker") stopCamera();
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
 /* ================= events ================= */
 document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-del],[data-cat],[data-suggest],[data-recheck],[data-close-checkout],[data-close-receipt]");
+  var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-del],[data-cat],[data-suggest],[data-recheck],[data-close-checkout],[data-close-receipt],[data-pgroup],[data-padd],[data-pinc],[data-pdec]");
   if(!t) return;
-  if(t.dataset.add) addToCart(+t.dataset.add);
+  if(t.dataset.pgroup){ pasarGroup = t.dataset.pgroup; renderPasarCats(); renderPasar(); }
+  else if(t.dataset.padd) setPasarQty(+t.dataset.padd, 1);
+  else if(t.dataset.pinc) setPasarQty(+t.dataset.pinc, (pasarCalc[+t.dataset.pinc]||0)+0.5);
+  else if(t.dataset.pdec) setPasarQty(+t.dataset.pdec, (pasarCalc[+t.dataset.pdec]||0)-0.5);
+  else if(t.dataset.add) addToCart(+t.dataset.add);
   else if(t.dataset.inc) setQty(+t.dataset.inc, (cart[+t.dataset.inc]||0)+1);
   else if(t.dataset.dec) setQty(+t.dataset.dec, (cart[+t.dataset.dec]||0)-1);
   else if(t.dataset.del) setQty(+t.dataset.del, 0);
@@ -1153,9 +1460,10 @@ document.addEventListener("click", function(e){
   else if(t.hasAttribute("data-close-receipt")) closeReceipt();
 });
 $("#searchInput").addEventListener("input", function(){
-  if($("#viewChecker").hidden === false) showView("shop");
+  if($("#viewShop").hidden) showView("shop");
   renderGrid();
 });
+$("#pasarSearch").addEventListener("input", renderPasar);
 $("#sortSelect").addEventListener("change", renderGrid);
 $("#cartBtn").addEventListener("click", openCart);
 $("#navCart").addEventListener("click", openCart);
@@ -1164,9 +1472,12 @@ $("#overlay").addEventListener("click", function(){
   closeCart(); closeCheckout(); closeReceipt();
 });
 $("#tabShop").addEventListener("click", function(){ showView("shop"); });
+$("#tabPasar").addEventListener("click", function(){ showView("pasar"); });
 $("#tabChecker").addEventListener("click", function(){ showView("checker"); });
 $("#navShop").addEventListener("click", function(){ showView("shop"); });
+$("#navPasar").addEventListener("click", function(){ showView("pasar"); });
 $("#navChecker").addEventListener("click", function(){ showView("checker"); });
+$("#pasarBanner").addEventListener("click", function(){ showView("pasar"); });
 $("#promoChip").addEventListener("click", function(){
   promoOn = true; renderCart();
   toast("Kode HEMAT10 aktif — diskon 10% di keranjang");
@@ -1239,6 +1550,10 @@ renderGrid();
 renderCart();
 updateBadges();
 checkerIdle();
+renderPasarStats();
+renderPasarCats();
+renderPasar();
+renderPasarCompare();
 </script>
 </body>
 </html>
