@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #eef4fa;
+  --surface: #ffffff;
+  --surface-alt: #e3eef9;
+  --text: #12283f;
+  --dim: #5b7186;
+  --border: #d5e3f0;
+  --accent: #0b5fa5;
+  --accent-strong: #084a82;
+  --on-accent: #ffffff;
+  --promo: #e31e24;
+  --sun: #ffc72c;
+  --ok: #15803d;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1622;
+    --surface: #122636;
+    --surface-alt: #1a3247;
+    --text: #eaf3fb;
+    --dim: #9db4c8;
+    --border: #23405a;
+    --accent: #2f8fd6;
+    --accent-strong: #5db1e8;
+    --on-accent: #ffffff;
+    --promo: #ff5a5f;
+    --sun: #ffc72c;
+    --ok: #4ade80;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}

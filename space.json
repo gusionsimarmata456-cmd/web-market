@@ -1,0 +1,8 @@
+{
+  "description": "A minimarket online store like Indomaret where users can shop, use a cart, and checkout.",
+  "entry": "client/dist/index.html",
+  "name": "Web Market",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "web-market"
+}
